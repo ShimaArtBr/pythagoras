@@ -218,6 +218,152 @@ body::before {
 .dot-karmic { background: var(--karmic); }
 .mb20 { margin-bottom: 20px; }
 
+/* ─── SUMMARY STRIP ─── */
+.map-summary {
+  display: flex; gap: 10px; flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.summary-pill {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--panel); border: 1px solid var(--bg-violet);
+  border-radius: 40px; padding: 6px 14px 6px 8px;
+  font-family: 'IBM Plex Serif', serif;
+}
+.summary-pill-num {
+  width: 30px; height: 30px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem; font-weight: 700; flex-shrink: 0;
+}
+.sp-name .summary-pill-num { background: rgba(123,79,166,.2); color: var(--violet2); border: 1px solid rgba(123,79,166,.4); }
+.sp-date .summary-pill-num { background: rgba(201,168,76,.15); color: var(--gold); border: 1px solid rgba(201,168,76,.35); }
+.sp-synth .summary-pill-num { background: rgba(123,79,166,.1); color: var(--violet3); border: 1px solid rgba(123,79,166,.25); }
+.sp-master .summary-pill-num { background: linear-gradient(135deg,rgba(201,168,76,.25),rgba(123,79,166,.2)); color: var(--gold); border: 1px solid rgba(201,168,76,.5); }
+.sp-karmic .summary-pill-num { background: rgba(181,43,10,.15); color: var(--karmic2); border: 1px solid rgba(181,43,10,.35); }
+.summary-pill-label {
+  font-size: .72rem; color: var(--muted); line-height: 1.3;
+  font-family: 'Noto Sans', sans-serif; letter-spacing: .02em;
+}
+.summary-pill-label strong { display: block; color: var(--text); font-size: .82rem; font-family: 'IBM Plex Serif', serif; font-weight: 400; }
+
+/* ─── SECTION PANEL ─── */
+.section-panel {
+  background: var(--panel); border: 1px solid var(--bg-violet);
+  border-radius: var(--r-lg); overflow: hidden;
+  box-shadow: 0 2px 12px var(--shadow);
+  margin-bottom: 16px; animation: slideIn .4s ease both;
+}
+.section-panel-header {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 18px;
+  border-bottom: 1px solid var(--bg-violet);
+  background: rgba(123,79,166,.04);
+}
+.section-panel-header .block-dot { margin: 0; }
+.section-panel-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .68rem; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--muted);
+}
+
+/* ─── NUMBER ROW (accordion item) ─── */
+.num-row {
+  border-bottom: 1px solid var(--bg-violet);
+  transition: var(--transition-theme);
+}
+.num-row:last-child { border-bottom: none; }
+.num-row.master-row { background: rgba(201,168,76,.025); }
+.num-row.karmic-row { background: rgba(181,43,10,.025); }
+
+.row-header {
+  display: flex; align-items: center; gap: 14px;
+  padding: 14px 18px; cursor: pointer;
+  user-select: none; transition: background .15s;
+}
+.row-header:hover { background: rgba(123,79,166,.06); }
+.num-row.open .row-header { background: rgba(123,79,166,.05); }
+
+.row-badge {
+  width: 40px; height: 40px; flex-shrink: 0;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'IBM Plex Serif', serif;
+  font-size: 1.15rem; font-weight: 700;
+}
+.badge-name   { background: rgba(123,79,166,.18); color: var(--violet2); border: 1.5px solid rgba(123,79,166,.4); }
+.badge-date   { background: rgba(201,168,76,.15); color: var(--gold); border: 1.5px solid rgba(201,168,76,.35); }
+.badge-synth  { background: rgba(123,79,166,.12); color: var(--violet3); border: 1.5px solid rgba(123,79,166,.3); }
+.badge-master { background: linear-gradient(135deg,rgba(201,168,76,.2),rgba(123,79,166,.2)); color: var(--gold2); border: 1.5px solid rgba(201,168,76,.5); }
+.badge-karmic { background: rgba(181,43,10,.14); color: var(--karmic2); border: 1.5px solid rgba(181,43,10,.35); }
+
+.row-meta { flex: 1; min-width: 0; }
+.row-title {
+  font-family: 'IBM Plex Serif', serif;
+  font-size: .98rem; font-weight: 400; color: var(--text); letter-spacing: .01em;
+}
+.row-role {
+  font-size: .72rem; color: var(--muted);
+  margin-top: 1px; letter-spacing: .03em;
+}
+.row-chevron {
+  font-size: .55rem; color: var(--dim);
+  transition: transform .25s; flex-shrink: 0; margin-left: 4px;
+}
+.num-row.open .row-chevron { transform: rotate(180deg); }
+
+/* row body */
+.row-body { display: none; border-top: 1px solid var(--bg-violet); }
+.num-row.open .row-body { display: block; }
+
+/* ─── TABS (inside row) ─── */
+.section-tabs {
+  display: flex; border-bottom: 1px solid var(--bg-violet);
+  overflow-x: auto; scrollbar-width: none;
+  background: rgba(0,0,0,.04);
+}
+.section-tabs::-webkit-scrollbar { display: none; }
+.section-tab {
+  padding: 8px 14px; font-size: .7rem; cursor: pointer;
+  white-space: nowrap; color: var(--muted);
+  border-bottom: 2px solid transparent;
+  transition: color .15s, border-color .15s;
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: .04em; text-transform: uppercase;
+  background: transparent;
+  border-top: none; border-left: none; border-right: none;
+}
+.section-tab:hover { color: var(--violet2); }
+.section-tab.active { color: var(--violet2); border-bottom-color: var(--violet); }
+.num-row.master-row .section-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+.tab-learn-more { margin-left: auto; font-size: .67rem; opacity: .6; letter-spacing: .05em; }
+.tab-learn-more:hover { opacity: 1; }
+.tab-learn-more.active { opacity: 1; color: var(--muted); border-bottom-color: var(--dim); }
+
+.section-content {
+  padding: 18px 20px;
+  font-size: .93rem; line-height: 1.82; color: var(--text); font-family: 'IBM Plex Serif', serif;
+}
+.section-content p { margin-bottom: 12px; }
+.section-content p:last-child { margin-bottom: 0; }
+.section-content.shadow-section {
+  background: rgba(0,0,0,.07);
+  border-top: 1px solid rgba(123,79,166,.07);
+  font-style: italic;
+  color: var(--muted);
+}
+.section-content.learn-more-section {
+  background: rgba(123,79,166,.025);
+  border-top: 1px solid rgba(123,79,166,.06);
+  color: var(--muted);
+  font-size: .87rem;
+  line-height: 1.78;
+}
+.num-row.master-row .section-content { background: rgba(201,168,76,.02); }
+
+.master-star { display: inline-block; color: var(--gold); font-size: .7rem; margin-left: 4px; vertical-align: middle; }
+.name-tag { font-size: .64rem; padding: 1px 7px; border-radius: 20px; font-family: 'JetBrains Mono', monospace; letter-spacing: .04em; }
+.tag-master { background: rgba(201,168,76,.15); border: 1px solid rgba(201,168,76,.4); color: var(--gold); }
+.tag-karmic { background: rgba(181,43,10,.12); border: 1px solid rgba(181,43,10,.35); color: var(--karmic2); }
+
 /* ─── FOOTER ─── */
 .app-footer {
   text-align: center;
@@ -278,8 +424,8 @@ body::before {
   box-shadow: 0 4px 16px rgba(123,79,166,.5);
 }
 .name-info { flex: 1; }
-.name-display { font-family: 'IBM Plex Serif', serif; font-size: 1.4rem; font-weight: 600; color: var(--text); }
-.name-dob { font-size: .78rem; color: var(--muted); margin-top: 2px; }
+.name-display { font-family: 'IBM Plex Serif', serif; font-size: 1.4rem; font-weight: 400; color: var(--text); letter-spacing: .01em; }
+.name-dob { font-size: .8rem; color: var(--muted); margin-top: 4px; font-family: 'IBM Plex Serif', serif; font-style: italic; }
 .name-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .name-tag {
   font-size: .68rem; padding: 2px 8px; border-radius: 20px;
@@ -300,92 +446,7 @@ body::before {
 .block-line { flex: 1; height: 1px; background: var(--bg-violet); }
 .block-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
 
-/* ─── CARDS GRID ─── */
-.cards-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
-.cards-grid.single { grid-template-columns: 1fr; }
-@media (max-width: 600px) { .cards-grid { grid-template-columns: 1fr; } }
 
-/* ─── NUMERO CARD ─── */
-.num-card {
-  background: var(--panel);
-  border: 1px solid var(--bg-violet);
-  border-radius: var(--r-lg);
-  overflow: hidden;
-  box-shadow: 0 2px 12px var(--shadow);
-  transition: var(--transition-theme), box-shadow .2s;
-  animation: slideIn .4s ease both;
-}
-.num-card:hover { box-shadow: 0 4px 20px var(--shadow), 0 0 20px var(--glow); }
-.num-card.master-card { border-color: rgba(201,168,76,.35); }
-.num-card.karmic-card { border-color: rgba(181,43,10,.3); }
-
-/* card header (accordion trigger) */
-.card-header {
-  display: flex; align-items: center; gap: 14px;
-  padding: 14px 16px; cursor: pointer;
-  user-select: none; transition: background .15s;
-}
-.card-header:hover { background: rgba(123,79,166,.06); }
-.num-badge {
-  width: 44px; height: 44px; flex-shrink: 0;
-  border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  font-family: 'IBM Plex Serif', serif;
-  font-size: 1.3rem; font-weight: 700;
-}
-.badge-name   { background: rgba(123,79,166,.18); color: var(--violet2); border: 1.5px solid rgba(123,79,166,.4); }
-.badge-date   { background: rgba(201,168,76,.15); color: var(--gold); border: 1.5px solid rgba(201,168,76,.35); }
-.badge-master { background: linear-gradient(135deg,rgba(201,168,76,.2),rgba(123,79,166,.2)); color: var(--gold2); border: 1.5px solid rgba(201,168,76,.5); }
-.badge-synth  { background: rgba(123,79,166,.12); color: var(--violet3); border: 1.5px solid rgba(123,79,166,.3); }
-.badge-karmic { background: rgba(181,43,10,.14); color: var(--karmic2); border: 1.5px solid rgba(181,43,10,.35); }
-
-.card-meta { flex: 1; min-width: 0; }
-.card-title { font-family: 'IBM Plex Serif', serif; font-size: 1rem; font-weight: 600; color: var(--text); }
-.card-role  { font-size: .7rem; color: var(--muted); margin-top: 1px; letter-spacing: .04em; }
-.card-number-val {
-  font-family: 'IBM Plex Serif', serif;
-  font-size: 2rem; font-weight: 700;
-  color: var(--violet2); line-height: 1;
-}
-.num-card.master-card .card-number-val { color: var(--gold); }
-.num-card.karmic-card .card-number-val { color: var(--karmic2); }
-.card-chevron { font-size: .6rem; color: var(--dim); transition: transform .25s; }
-.num-card.open .card-chevron { transform: rotate(180deg); }
-
-/* card body */
-.card-body { display: none; border-top: 1px solid var(--bg-violet); }
-.num-card.open .card-body { display: block; }
-
-.section-tabs { display: flex; border-bottom: 1px solid var(--bg-violet); overflow-x: auto; scrollbar-width: none; }
-.section-tabs::-webkit-scrollbar { display: none; }
-.section-tab {
-  padding: 9px 14px; font-size: .72rem; cursor: pointer;
-  white-space: nowrap; color: var(--muted); border-bottom: 2px solid transparent;
-  transition: color .15s, border-color .15s;
-  font-family: 'JetBrains Mono', monospace; letter-spacing: .04em; text-transform: uppercase;
-  background: transparent; border-top: none; border-left: none; border-right: none;
-}
-.section-tab:hover { color: var(--violet2); }
-.section-tab.active { color: var(--violet2); border-bottom-color: var(--violet); }
-.num-card.master-card .section-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
-
-.section-content { padding: 18px 20px; font-size: .88rem; line-height: 1.75; color: var(--text); }
-.section-content p { margin-bottom: 12px; }
-.section-content p:last-child { margin-bottom: 0; }
-
-/* shadow section special */
-.section-content.shadow-section {
-  background: rgba(0,0,0,.1);
-  border-top: 1px solid rgba(123,79,166,.1);
-  font-style: italic;
-  color: var(--muted);
-}
-
-/* master glow */
-.num-card.master-card .section-content { background: rgba(201,168,76,.03); }
-.karmic-intro { font-size: .82rem; color: var(--karmic2); background: rgba(181,43,10,.08); border: 1px solid rgba(181,43,10,.2); border-radius: var(--r); padding: 10px 14px; margin-bottom: 14px; line-height: 1.6; }
-
-/* ─── MASTER STAR ─── */
 .master-star {
   display: inline-block; color: var(--gold);
   font-size: .75rem; margin-left: 4px; vertical-align: middle;
@@ -424,6 +485,152 @@ body::before {
   flex-shrink: 0;
 }
 .install-dismiss:hover { color: var(--text); }
+
+/* ─── ABOUT BUTTON ─── */
+.about-btn {
+  background: transparent;
+  border: 1px solid var(--bg-violet);
+  border-radius: 20px;
+  padding: 4px 14px;
+  font-size: .72rem;
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: .06em;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all .2s;
+}
+.about-btn:hover { border-color: var(--violet2); color: var(--violet3); }
+
+/* ─── ABOUT MODAL ─── */
+.modal-backdrop {
+  position: fixed; inset: 0;
+  background: rgba(4,2,12,.82);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 2000;
+  display: flex; align-items: flex-start; justify-content: center;
+  padding: 28px 16px 40px;
+  overflow-y: auto;
+  opacity: 0; pointer-events: none;
+  transition: opacity .28s;
+}
+.modal-backdrop.open { opacity: 1; pointer-events: all; }
+
+.modal-sheet {
+  background: var(--surface);
+  border: 1px solid var(--bg-violet);
+  border-radius: 20px;
+  width: 100%; max-width: 680px;
+  box-shadow: 0 24px 80px rgba(0,0,0,.7), 0 0 40px rgba(123,79,166,.15);
+  transform: translateY(16px);
+  transition: transform .28s cubic-bezier(.16,1,.3,1);
+  overflow: hidden;
+}
+.modal-backdrop.open .modal-sheet { transform: translateY(0); }
+
+.modal-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 22px 28px 18px;
+  border-bottom: 1px solid var(--bg-violet);
+}
+.modal-title {
+  font-family: 'IBM Plex Serif', serif;
+  font-size: 1.25rem; font-weight: 400;
+  color: var(--text); letter-spacing: .01em;
+}
+.modal-close {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: rgba(123,79,166,.1); border: 1px solid var(--bg-violet);
+  color: var(--muted); cursor: pointer; font-size: .9rem;
+  display: flex; align-items: center; justify-content: center;
+  transition: all .15s;
+}
+.modal-close:hover { background: rgba(123,79,166,.2); color: var(--text); }
+
+.modal-body { padding: 28px; }
+
+/* methodology blurb */
+.about-method {
+  font-family: 'IBM Plex Serif', serif;
+  font-size: .93rem; line-height: 1.82;
+  color: var(--muted);
+  margin-bottom: 32px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--bg-violet);
+}
+
+/* pythagoras hero card */
+.pythagorean-hero {
+  background: linear-gradient(135deg, rgba(123,79,166,.12) 0%, rgba(201,168,76,.06) 100%);
+  border: 1px solid rgba(123,79,166,.3);
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 24px;
+  display: flex; gap: 20px; align-items: flex-start;
+}
+.hero-glyph {
+  width: 64px; height: 64px; flex-shrink: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--violet) 0%, #3a1a6a 100%);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'IBM Plex Serif', serif;
+  font-size: 1.8rem; color: #fff;
+  box-shadow: 0 4px 20px rgba(123,79,166,.5);
+}
+.hero-text {}
+.hero-name {
+  font-family: 'IBM Plex Serif', serif;
+  font-size: 1.1rem; font-weight: 400;
+  color: var(--text); letter-spacing: .02em;
+  margin-bottom: 3px;
+}
+.hero-dates {
+  font-size: .72rem; color: var(--gold);
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: .08em; margin-bottom: 10px;
+}
+.hero-bio {
+  font-family: 'IBM Plex Serif', serif;
+  font-size: .88rem; line-height: 1.78;
+  color: var(--muted);
+}
+
+/* authors section label */
+.about-sources-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .68rem; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--dim); margin-bottom: 14px;
+}
+
+/* author grid */
+.authors-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+@media (max-width: 520px) { .authors-grid { grid-template-columns: 1fr; } }
+
+.author-card {
+  background: var(--panel);
+  border: 1px solid var(--bg-violet);
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+.author-name {
+  font-family: 'IBM Plex Serif', serif;
+  font-size: .92rem; font-weight: 400;
+  color: var(--text); margin-bottom: 2px;
+}
+.author-dates {
+  font-size: .68rem; color: var(--gold);
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: .07em; margin-bottom: 8px;
+}
+.author-bio {
+  font-family: 'IBM Plex Serif', serif;
+  font-size: .82rem; line-height: 1.72;
+  color: var(--muted);
+}
 </style>
 </head>
 <body>
@@ -443,6 +650,7 @@ body::before {
         <button class="lang-pill" data-lang="pt" onclick="setLang('pt')">PT</button>
         <button class="lang-pill" data-lang="en" onclick="setLang('en')">EN</button>
       </div>
+      <button class="about-btn" onclick="openAbout()" id="aboutBtn" data-i18n="aboutBtn">Sobre</button>
       <button class="theme-btn" onclick="toggleTheme()" title="Theme" id="themeBtn">🌙</button>
     </div>
   </div>
@@ -512,7 +720,11 @@ var I18N = {
     errName:'Por favor, insira seu nome completo.', errDob:'Por favor, insira sua data de nascimento.',
     dobLabel:'Nascimento:',
     masterNote:'Este é um Número Mestre — opera em vibração elevada e carrega potencial de desenvolvimento espiritual.',
-    karmicNote:'Este é um Número Kármico — indica um padrão de energia que a alma elegeu trabalhar com intensidade nesta jornada.'
+    karmicNote:'Este é um Número Kármico — indica um padrão de energia que a alma elegeu trabalhar com intensidade nesta jornada.',
+    shortMotivation:'Motivação', shortImpression:'Impressão', shortExpression:'Expressão',
+    shortLifepath:'Caminho de Vida', shortDay:'Dia', shortAttitude:'Atitude', shortPower:'Poder',
+    tabForYou:'Para você', tabLearnMore:'Saiba +',
+    aboutBtn:'Sobre'
   },
   en: {
     brandSub:'PYTHAGOREAN NUMEROLOGY', panelTitle:'Your Map', calcBtn:'CALCULATE MY MAP',
@@ -534,7 +746,11 @@ var I18N = {
     errName:'Please enter your full name.', errDob:'Please enter your date of birth.',
     dobLabel:'Born:',
     masterNote:'This is a Master Number — it operates at an elevated vibration and carries potential for spiritual development.',
-    karmicNote:'This is a Karmic Number — it indicates a pattern of energy that the soul has chosen to work with intensely on this journey.'
+    karmicNote:'This is a Karmic Number — it indicates a pattern of energy that the soul has chosen to work with intensely on this journey.',
+    shortMotivation:'Motivation', shortImpression:'Impression', shortExpression:'Expression',
+    shortLifepath:'Life Path', shortDay:'Day', shortAttitude:'Attitude', shortPower:'Power',
+    tabForYou:'For you', tabLearnMore:'Learn more',
+    aboutBtn:'About'
   }
 };
 
@@ -685,8 +901,8 @@ var TEXTS = {};
 TEXTS[1] = {
   title: {pt:'O Pioneiro', en:'The Pioneer'},
   essence: {
-    pt: 'O Um é o ponto de origem, o impulso primordial que antecede toda forma. Para Pitágoras, a Mônada era o princípio de onde todos os outros números emergem — o pai de todos eles, anterior a qualquer outro. O 1 vibra com a energia da criação pura: ele existe antes do vazio, e por isso o habita sem ansiedade. É a consciência que se reconhece a si mesma pela primeira vez e decide agir. L. Dow Balliett descreveu o 1 como "a força que atravessa todos os obstáculos — apenas direcionável, jamais detível." Ele dispensa aprovação, porque aprovação pressupõe um julgamento externo, e o 1 reconhece apenas sua própria lei interna.',
-    en: 'The One is the point of origin, the primordial impulse that precedes all form. For Pythagoras, the Monad was the principle from which all other numbers emerge — the father of all, prior to any other. The 1 vibrates with the energy of pure creation: it exists before the void, and therefore inhabits it without anxiety. It is consciousness recognizing itself for the first time and choosing to act. L. Dow Balliett described the 1 as "the force that overcomes all obstacles — directable, but unstoppable." It requires no approval, for approval presupposes external judgment, and the 1 recognizes only its own inner law.'
+    pt: 'O Um é o ponto de origem, o impulso primordial que antecede toda forma. A Mônada é o princípio de onde todos os números emergem — o Um que antecede qualquer outro. O 1 vibra com a energia da criação pura: ele existe antes do vazio, e por isso o habita sem ansiedade. É a consciência que se reconhece a si mesma pela primeira vez e decide agir. "A força que atravessa todos os obstáculos é apenas direcionável, jamais detível." O 1 dispensa aprovação, porque aprovação pressupõe um julgamento externo, e o 1 reconhece apenas sua própria lei interna.',
+    en: 'The One is the point of origin, the primordial impulse that precedes all form. The Monad is the principle from which all numbers emerge — the One that precedes all others. The 1 vibrates with the energy of pure creation: it exists before the void, and therefore inhabits it without anxiety. It is consciousness recognizing itself for the first time and choosing to act. "The force that overcomes all obstacles — directable, but unstoppable." The 1 requires no approval, for approval presupposes external judgment, and the 1 recognizes only its own inner law.'
   },
   motivation: {
     pt: 'Com o 1 como motivação interior, você é movido por um desejo profundo de autonomia e originalidade. No fundo, o que a sua alma mais quer é ser inaugural — criar algo que ainda estava ausente do mundo antes de você. Há uma fome interior de independência que, quando reprimida, transforma-se em frustração silenciosa ou numa irritabilidade difícil de nomear. Seu mundo interior é o de um explorador: você sente antes de compreender, e age antes de planejar.',
@@ -697,8 +913,8 @@ TEXTS[1] = {
     en: 'People around you perceive you as decisive, confident, and powerfully present. You enter a room and something subtly shifts — people notice. This impression of natural leadership can be a gift or a burden: some feel drawn and reassured by it, others pull back without apparent reason. You rarely seem hesitant to outside eyes, even when you are still weighing things internally — which sometimes keeps people from offering help.'
   },
   expression: {
-    pt: 'Seu caminho de expressão é o da criação e da liderança. Você tem o dom de iniciar — projetos, movimentos, relações, ideias. O talento está no começo; sustentar é o aprendizado. Seu dom natural é enxergar possibilidades onde outros veem obstáculos, e articular uma visão de forma que inspire ação. Florence Campbell observa que o 1 expressivo "carrega em seu nome a semente de algo que o mundo ainda aguardava conhecer."',
-    en: 'Your path of expression is one of creation and leadership. You have the gift of beginnings — projects, movements, relationships, ideas. The talent lies in the start; sustaining is the learning. Your natural gift is seeing possibilities where others see obstacles, and articulating a vision in ways that inspire action. Florence Campbell notes that the expressive 1 "carries in their name the seed of something the world was still waiting to know."'
+    pt: 'Seu caminho de expressão é o da criação e da liderança. Você tem o dom de iniciar — projetos, movimentos, relações, ideias. O talento está no começo; sustentar é o aprendizado. Seu dom natural é enxergar possibilidades onde outros veem obstáculos, e articular uma visão de forma que inspire ação. Quem carrega o 1 no nome traz "a semente de algo que o mundo ainda aguardava conhecer."',
+    en: 'Your path of expression is one of creation and leadership. You have the gift of beginnings — projects, movements, relationships, ideas. The talent lies in the start; sustaining is the learning. Your natural gift is seeing possibilities where others see obstacles, and articulating a vision in ways that inspire action. The expressive 1 "carries in their name the seed of something the world was still waiting to know."'
   },
   lifepath: {
     pt: 'Sua missão nesta vida é aprender a ser você mesmo, completamente. Parece simples — e é profundo. O desafio do 1 como caminho de vida é resistir às pressões de conformidade sem tornar-se inflexível; é liderar sem dominar; é ser original sem ser solitário. Você veio para demonstrar que há um modo diferente de fazer as coisas — e só poderá demonstrá-lo depois de primeiro acreditar nisso você mesmo. Sua jornada é frequentemente marcada por recomeços, cada um mais autêntico que o anterior.',
@@ -713,8 +929,8 @@ TEXTS[1] = {
 TEXTS[2] = {
   title: {pt:'O Diplomata', en:'The Diplomat'},
   essence: {
-    pt: 'A Díade, para os pitagóricos, era o nascimento da dualidade: o momento em que o Um se divide e se reconhece em relação ao Outro. O 2 é o número da consciência relacional — ele existe em função de uma segunda presença, e encontra nessa dependência sua maior força. Sepharial descreve o 2 como "a vibração da receptividade perfeita, aquela que ouve antes de falar e sente antes de compreender." Há uma inteligência rara nisso. O 2 percebe o que está nas entrelinhas, nos silêncios, nos gestos contidos. Onde o 1 divide, o 2 conecta.',
-    en: 'The Dyad, for the Pythagoreans, was the birth of duality: the moment the One divides and recognizes itself in relation to the Other. The 2 is the number of relational consciousness — it exists in relation to a second presence, and finds in that very dependence its greatest strength. Sepharial describes the 2 as "the vibration of perfect receptivity, the one that listens before speaking and feels before understanding." There is rare intelligence in this. The 2 perceives what lies between the lines, in silences, in restrained gestures. Where the 1 divides, the 2 connects.'
+    pt: 'A Díade é o nascimento da dualidade: o momento em que o Um se divide e se reconhece em relação ao Outro. O 2 é o número da consciência relacional — ele existe em função de uma segunda presença, e encontra nessa dependência sua maior força. O 2 é "a vibração da receptividade perfeita, aquela que ouve antes de falar e sente antes de compreender." Há uma inteligência rara nisso. O 2 percebe o que está nas entrelinhas, nos silêncios, nos gestos contidos. Onde o 1 divide, o 2 conecta.',
+    en: 'The Dyad is the birth of duality: the moment the One divides and recognizes itself in relation to the Other. The 2 is the number of relational consciousness — it exists in relation to a second presence, and finds in that very dependence its greatest strength. The 2 is "the vibration of perfect receptivity, the one that listens before speaking and feels before understanding." There is rare intelligence in this. The 2 perceives what lies between the lines, in silences, in restrained gestures. Where the 1 divides, the 2 connects.'
   },
   motivation: {
     pt: 'Sua alma é movida pela necessidade de harmonia e pertencimento. O que você mais deseja, no fundo, é conexão genuína — ser verdadeiramente compreendido e compreender o outro. Há em você uma sensibilidade quase dolorosa às dissonâncias relacionais: uma palavra mal-colocada, um tom de voz fora do lugar, e você sente antes de processar. Esse radar emocional é um dom extraordinário que muitas vezes você trata como fardo — quando é, na verdade, sua linguagem nativa.',
@@ -725,8 +941,8 @@ TEXTS[2] = {
     en: 'People perceive you as gentle, welcoming, and trustworthy. You have a natural talent for making people feel seen and heard — and this creates a quiet magnetism around you. The impression you project is of someone patient, diplomatic, never pushy. The challenge is that some may interpret this softness as indecision or lack of opinions — which rarely corresponds to your inner truth.'
   },
   expression: {
-    pt: 'Seu dom expressivo é a mediação e a cooperação criativa. Você é o catalisador que torna os colaboradores mais do que a soma das partes. Sua inteligência opera no campo das nuances: você percebe o que cada pessoa precisa, o que cada situação exige, e tem a habilidade de traduzir isso em ações concretas. Kozminsky observa que o 2 expressivo "raramente aparece como herói da história — mas sem ele, a história perde sua coesão."',
-    en: 'Your expressive gift is mediation and creative cooperation. You are the catalyst that makes collaborators more than the sum of their parts. Your intelligence operates in the field of nuance: you perceive what each person needs, what each situation demands, and have the ability to translate that into concrete action. Kozminsky observes that the expressive 2 "rarely appears as the hero of the story — but without them, the story loses its cohesion."'
+    pt: 'Seu dom expressivo é a mediação e a cooperação criativa. Você é o catalisador que torna os colaboradores mais do que a soma das partes. Sua inteligência opera no campo das nuances: você percebe o que cada pessoa precisa, o que cada situação exige, e tem a habilidade de traduzir isso em ações concretas. O 2 expressivo "raramente aparece como herói da história — mas sem ele, a história perde sua coesão."',
+    en: 'Your expressive gift is mediation and creative cooperation. You are the catalyst that makes collaborators more than the sum of their parts. Your intelligence operates in the field of nuance: you perceive what each person needs, what each situation demands, and have the ability to translate that into concrete action. The expressive 2 "rarely appears as the hero of the story — but without them, the story loses its cohesion."'
   },
   lifepath: {
     pt: 'Sua missão é aprender a integrar sem se perder. A vida colocará diante de você situações que exigem que você escolha entre a paz do grupo e sua própria verdade — e é exatamente aí que seu crescimento acontece. O 2 no caminho de vida frequentemente passa por relacionamentos que funcionam como espelhos: o outro te mostra o que ainda está em processo de descoberta em si mesmo. Sua jornada é a da individuação amorosa.',
@@ -734,15 +950,15 @@ TEXTS[2] = {
   },
   shadow: {
     pt: 'O 2 em desequilíbrio torna-se dependente, submisso e expressivo de forma indireta. A necessidade de aprovação pode levá-lo a suprimir sua própria voz até o ponto de perdê-la de vista. O ressentimento acumulado — de todas as vezes em que cedeu sem querer — pode transformar-se em passividade reativa. O desafio central é aprender que a harmonia real inclui e honra sua própria verdade.',
-    en: "The 2 in imbalance becomes dependent, submissive, and expressive only indirectly. The need for approval can lead to suppressing your own voice to the point of losing sight of it. Accumulated resentment — from all the times you yielded when you didn't want to — can transform into reactive passivity. The central challenge is learning that true harmony includes and honors your own truth."
+    en: 'The 2 in imbalance becomes dependent, submissive, and expressive only indirectly. The need for approval can lead to suppressing your own voice to the point of losing sight of it. Accumulated resentment — from all the times you yielded when you didn’t want to — can transform into reactive passivity. The central challenge is learning that true harmony includes and honors your own truth.'
   }
 };
 
 TEXTS[3] = {
   title: {pt:'O Criador', en:'The Creator'},
   essence: {
-    pt: 'A Tríade era, para Pitágoras, o primeiro número completo: tem início, meio e fim. O 3 é a síntese do 1 e do 2 — do impulso individual e da consciência relacional — resultando em algo inteiramente novo: a expressão criativa. É o número da manifestação, da comunicação, da alegria. Balliett escreveu que "onde o 3 vibra, o mundo se ilumina" — porque ele faz as perguntas com beleza, mesmo quando as respostas ainda estão em construção. O 3 é o artista, o comunicador, o contador de histórias da numerologia.',
-    en: 'The Triad was, for Pythagoras, the first complete number: it has beginning, middle, and end. The 3 is the synthesis of 1 and 2 — of individual impulse and relational consciousness — resulting in something entirely new: creative expression. It is the number of manifestation, communication, joy. Balliett wrote that "where the 3 vibrates, the world is illuminated" — because it asks questions with beauty, even when the answers are still being formed. The 3 is the artist, the communicator, the storyteller of numerology.'
+    pt: 'A Tríade é o primeiro número completo: tem início, meio e fim. O 3 é a síntese do 1 e do 2 — do impulso individual e da consciência relacional — resultando em algo inteiramente novo: a expressão criativa. É o número da manifestação, da comunicação, da alegria. "Onde o 3 vibra, o mundo se ilumina" — porque ele faz as perguntas com beleza, mesmo quando as respostas ainda estão em construção. O 3 é o artista, o comunicador, o contador de histórias da numerologia.',
+    en: 'The Triad is the first complete number: it has beginning, middle, and end. The 3 is the synthesis of 1 and 2 — of individual impulse and relational consciousness — resulting in something entirely new: creative expression. It is the number of manifestation, communication, joy. "Where the 3 vibrates, the world is illuminated" — because it asks questions with beauty, even when the answers are still being formed. The 3 is the artist, the communicator, the storyteller of numerology.'
   },
   motivation: {
     pt: 'Sua alma deseja se expressar — de qualquer forma, em qualquer medium. Palavra, corpo, música, mãos, riso: há em você uma necessidade visceral de exteriorizar o que está dentro. Reprimir essa necessidade cria uma tristeza particular, difusa, sem nome fácil. Você foi feito para criar, e quando o ciclo criativo é interrompido, algo essencial em você aguarda um canal de retorno.',
@@ -753,8 +969,8 @@ TEXTS[3] = {
     en: 'People perceive you as charismatic, animated, and full of ideas. You have the gift of making any conversation more interesting, any environment more alive. There is a lightness in you that people find comforting. The risk is that this vibrant presence is read as superficiality — when in truth you process life through expression, and silence is simply a pause between creations.'
   },
   expression: {
-    pt: 'Você tem o dom de comunicar de formas que tocam as pessoas. Sua ferramenta mais poderosa é a linguagem — falada ou em qualquer forma de tradução do interno para o externo. Campbell descreve o 3 expressivo como aquele que "carrega em seu nome a promessa de que a beleza tem um propósito." Sua maior realização virá quando você parar de tratar sua criatividade como entretenimento e começar a tratá-la como vocação.',
-    en: 'You have the gift of communicating in ways that move people. Your most powerful tool is language — spoken or in any form of translating the internal into the external. Campbell describes the expressive 3 as one who "carries in their name the promise that beauty has a purpose." Your greatest realization will come when you stop treating your creativity as entertainment and begin treating it as vocation.'
+    pt: 'Você tem o dom de comunicar de formas que tocam as pessoas. Sua ferramenta mais poderosa é a linguagem — falada ou em qualquer forma de tradução do interno para o externo. O 3 expressivo "carrega em seu nome a promessa de que a beleza tem um propósito." Sua maior realização virá quando você parar de tratar sua criatividade como entretenimento e começar a tratá-la como vocação.',
+    en: 'You have the gift of communicating in ways that move people. Your most powerful tool is language — spoken or in any form of translating the internal into the external. The expressive 3 "carries in their name the promise that beauty has a purpose." Your greatest realization will come when you stop treating your creativity as entertainment and begin treating it as vocation.'
   },
   lifepath: {
     pt: 'Sua missão é trazer alegria e significado através da expressão. A vida pedirá que você encontre sua voz verdadeira — a que vibra quando você está completamente presente. O 3 no caminho de vida frequentemente passa por períodos de silêncio forçado — perda de emprego, de relacionamento, de voz literal — que são, paradoxalmente, convites ao aprofundamento da expressão autêntica.',
@@ -769,20 +985,20 @@ TEXTS[3] = {
 TEXTS[4] = {
   title: {pt:'O Construtor', en:'The Builder'},
   essence: {
-    pt: 'A Tétrade era sagrada para os pitagóricos: o quadrado, as quatro direções, as quatro estações, os quatro elementos. O 4 é o número da manifestação concreta — a ideia que encontra a terra e finca raízes. É o arquiteto, o artesão, o gerente, o agricultor. Sepharial o descreve como "a vibração da realidade tangível, aquela que confia no trabalho porque sabe que ele faz a coisa acontecer." Há uma honestidade no 4 que pode parecer brutalidade, mas é apenas a linguagem da solidez.',
-    en: 'The Tetrad was sacred to the Pythagoreans: the square, the four directions, the four seasons, the four elements. The 4 is the number of concrete manifestation — the idea that finds the earth and takes root. It is the architect, the craftsman, the manager, the farmer. Sepharial describes it as "the vibration of tangible reality, the one that trusts in work because it knows that work makes things happen." There is an honesty in the 4 that may seem blunt, but is simply the language of solidity.'
+    pt: 'A Tétrade é sagrada: o quadrado, as quatro direções, as quatro estações, os quatro elementos. O 4 é o número da manifestação concreta — a ideia que encontra a terra e finca raízes. É o arquiteto, o artesão, o gerente, o agricultor. O 4 é "a vibração da realidade tangível, aquela que confia no trabalho porque sabe que ele faz a coisa acontecer." Há uma honestidade no 4 que pode parecer brutalidade, mas é apenas a linguagem da solidez.',
+    en: 'The Tetrad is sacred: the square, the four directions, the four seasons, the four elements. The 4 is the number of concrete manifestation — the idea that finds the earth and takes root. It is the architect, the craftsman, the manager, the farmer. The 4 is "the vibration of tangible reality, the one that trusts in work because it knows that work makes things happen." There is an honesty in the 4 that may seem blunt, but is simply the language of solidity.'
   },
   motivation: {
     pt: 'Sua alma é movida pela necessidade de estabilidade e construção concreta. O que você mais quer, no fundo, é ver o resultado do seu trabalho — algo que dure, que seja sólido, que possa ser tocado. Há um prazer profundo no processo em si: planejar, executar, ajustar, concluir. Quando esse ciclo é interrompido por instabilidade externa ou inconsistência alheia, você sente uma perturbação que vai além da lógica.',
-    en: "Your soul is driven by the need for stability and concrete construction. What you most want, at your core, is to see the result of your work — something that lasts, that is solid, that can be touched. There is deep pleasure in the process itself: planning, executing, adjusting, completing. When this cycle is disrupted by external instability or others' inconsistency, you feel a disturbance that goes beyond logic."
+    en: 'Your soul is driven by the need for stability and concrete construction. What you most want, at your core, is to see the result of your work — something that lasts, that is solid, that can be touched. There is deep pleasure in the process itself: planning, executing, adjusting, completing. When this cycle is disrupted by external instability or others’ inconsistency, you feel a disturbance that goes beyond logic.'
   },
   impression: {
     pt: 'As pessoas te percebem como confiável, responsável e realista. Você é aquele que aparece, que cumpre o que promete, que vai direto ao ponto. Essa impressão de solidez atrai pessoas que precisam de âncora — o que pode sobrecarregar você com responsabilidades que chegaram sem convite. Você também pode ser percebido como rígido por pessoas que operam na intuição e na improvisação, que admiram secretamente sua consistência.',
     en: 'People perceive you as reliable, responsible, and realistic. You are the one who shows up, keeps promises, gets to the point. This impression of solidity attracts people who need an anchor — which can burden you with responsibilities that arrived uninvited. You may also be perceived as rigid by people who operate on intuition and improvisation, who secretly admire your consistency.'
   },
   expression: {
-    pt: 'Seu dom é transformar visões em realidade. Você é o elo entre o abstrato e o concreto — a pessoa que pega a ideia brilhante de alguém e a faz funcionar no mundo real. Campbell observa que o 4 expressivo "é o fundamento sobre o qual os sonhos dos outros são construídos" — e isso é papel essencial, jamais secundário. Sua maior realização virá através do trabalho consistente, e cada tijolo assentado com cuidado conta.',
-    en: `Your gift is transforming visions into reality. You are the link between the abstract and the concrete — the person who takes someone's brilliant idea and makes it work in the real world. Campbell observes that the expressive 4 "is the foundation upon which others' dreams are built" — and that is an essential role, never secondary. Your greatest realization will come through consistent work, and each brick laid with care counts.`
+    pt: 'Seu dom é transformar visões em realidade. Você é o elo entre o abstrato e o concreto — a pessoa que pega a ideia brilhante de alguém e a faz funcionar no mundo real. O 4 expressivo "é o fundamento sobre o qual os sonhos dos outros são construídos" — e isso é papel essencial, jamais secundário. Sua maior realização virá através do trabalho consistente, e cada tijolo assentado com cuidado conta.',
+    en: 'Your gift is transforming visions into reality. You are the link between the abstract and the concrete — the person who takes someone’s brilliant idea and makes it work in the real world. The expressive 4 "is the foundation upon which others’ dreams are built" — and that is an essential role, never secondary. Your greatest realization will come through consistent work, and each brick laid with care counts.'
   },
   lifepath: {
     pt: 'Sua missão é construir algo que dure — uma família, uma empresa, um sistema, uma obra. A vida pedirá que você aprenda a trabalhar com os limites em vez de contra eles; que encontre a liberdade dentro da estrutura. O 4 no caminho de vida frequentemente passa por situações que testam sua paciência e sua capacidade de sustentar esforço sem gratificação imediata — e é exatamente aí que seu caráter se forja.',
@@ -797,8 +1013,8 @@ TEXTS[4] = {
 TEXTS[5] = {
   title: {pt:'O Aventureiro', en:'The Adventurer'},
   essence: {
-    pt: 'O 5 está no centro da sequência de 1 a 9 — e isso é significativo. É o número do movimento perpétuo, da liberdade, da adaptação. Kozminsky o descreve como "a vibração do ser humano completo: dois braços, duas pernas e uma cabeça — o número que mais se parece com a vida em movimento." O 5 é curioso por natureza; a estagnação é fisicamente dolorosa para ele. Ele aprende por experiência direta, e carrega dentro de si um arquivo de vidas vividas intensamente.',
-    en: 'The 5 sits at the center of the sequence from 1 to 9 — and this is significant. It is the number of perpetual motion, freedom, adaptation. Kozminsky describes it as "the vibration of the complete human being: two arms, two legs, and a head — the number that most resembles life in motion." The 5 is curious by nature; stagnation is physically painful for it. It learns through direct experience, and carries within itself an archive of intensely lived lives.'
+    pt: 'O 5 está no centro da sequência de 1 a 9 — e isso é significativo. É o número do movimento perpétuo, da liberdade, da adaptação. O 5 é "a vibração do ser humano completo: dois braços, duas pernas e uma cabeça — o número que mais se parece com a vida em movimento." O 5 é curioso por natureza; a estagnação é fisicamente dolorosa para ele. Ele aprende por experiência direta, e carrega dentro de si um arquivo de vidas vividas intensamente.',
+    en: 'The 5 sits at the center of the sequence from 1 to 9 — and this is significant. It is the number of perpetual motion, freedom, adaptation. The 5 is "the vibration of the complete human being: two arms, two legs, and a head — the number that most resembles life in motion." The 5 is curious by nature; stagnation is physically painful for it. It learns through direct experience, and carries within itself an archive of intensely lived lives.'
   },
   motivation: {
     pt: 'Sua alma é movida pela liberdade e pela experiência. O que você mais quer é poder ir — para novos territórios de experiência, de pensamento, de sensação. Há em você uma abertura radical ao desconhecido que pode ser assustadora para quem te ama, mas que é simplesmente sua forma de estar vivo. Quando confinado — por rotinas, por relacionamentos sufocantes, por trabalho monótono — você começa a murchar de dentro para fora, e seu espírito pede movimento.',
@@ -809,8 +1025,8 @@ TEXTS[5] = {
     en: 'People perceive you as versatile, fascinating, and unpredictable. You carry an energy that makes any situation more interesting — there is always the feeling that something might happen when you are around. This impression of dynamism attracts people, but can also generate mistrust: the 5 seems hard to "hold," and some interpret this as lack of commitment — when in truth it is simply a different form of loyalty.'
   },
   expression: {
-    pt: 'Seu dom é a adaptação criativa. Você tem uma capacidade rara de funcionar em ambientes diferentes, de se comunicar com pessoas de contextos variados, de encontrar soluções onde outros veem obstáculos intransponíveis. Balliett observa que o 5 expressivo "é o tradutor universal — aquele que entende a linguagem de cada mundo que visita." Sua maior realização virá quando você usar sua versatilidade a serviço de algo maior do que o prazer imediato.',
-    en: 'Your gift is creative adaptation. You have a rare capacity to function in different environments, to communicate with people from varied backgrounds, to find solutions where others see insurmountable obstacles. Balliett observes that the expressive 5 "is the universal translator — the one who understands the language of every world they visit." Your greatest realization will come when you use your versatility in service of something larger than immediate pleasure.'
+    pt: 'Seu dom é a adaptação criativa. Você tem uma capacidade rara de funcionar em ambientes diferentes, de se comunicar com pessoas de contextos variados, de encontrar soluções onde outros veem obstáculos intransponíveis. O 5 expressivo "é o tradutor universal — aquele que entende a linguagem de cada mundo que visita." Sua maior realização virá quando você usar sua versatilidade a serviço de algo maior do que o prazer imediato.',
+    en: 'Your gift is creative adaptation. You have a rare capacity to function in different environments, to communicate with people from varied backgrounds, to find solutions where others see insurmountable obstacles. The expressive 5 "is the universal translator — the one who understands the language of every world they visit." Your greatest realization will come when you use your versatility in service of something larger than immediate pleasure.'
   },
   lifepath: {
     pt: 'Sua missão é explorar a experiência humana em sua amplitude e trazer de volta sabedoria para compartilhar. A vida pedirá que você aprenda a diferença entre liberdade e fuga; entre aventura e irresponsabilidade; entre abertura e incapacidade de aprofundar. O 5 no caminho de vida frequentemente passa por mudanças radicais que, somente depois, revelam-se como redirecionamentos necessários.',
@@ -825,8 +1041,8 @@ TEXTS[5] = {
 TEXTS[6] = {
   title: {pt:'O Guardião', en:'The Guardian'},
   essence: {
-    pt: 'O 6 era chamado pelos pitagóricos de "número perfeito" — porque é igual à soma de seus divisores (1+2+3=6). Essa perfeição matemática reflete sua essência: harmonia, equilíbrio, cuidado. O 6 é o número do lar, da família, da responsabilidade amorosa, da beleza como serviço. Balliett o descreveu como "a vibração que sustenta o mundo enquanto os outros o exploram" — e há uma nobreza quieta nessa função que o 6 raramente reconhece em si mesmo.',
-    en: 'The 6 was called by the Pythagoreans the "perfect number" — because it equals the sum of its divisors (1+2+3=6). This mathematical perfection reflects its essence: harmony, balance, care. The 6 is the number of home, family, loving responsibility, beauty as service. Balliett described it as "the vibration that sustains the world while others explore it" — and there is a quiet nobility in that function that the 6 rarely recognizes in itself.'
+    pt: 'O 6 é o "número perfeito" da tradição — porque é igual à soma de seus divisores (1+2+3=6). Essa perfeição matemática reflete sua essência: harmonia, equilíbrio, cuidado. O 6 é o número do lar, da família, da responsabilidade amorosa, da beleza como serviço. O 6 é "a vibração que sustenta o mundo enquanto os outros o exploram" — e há uma nobreza quieta nessa função que o 6 raramente reconhece em si mesmo.',
+    en: 'The 6 is the "perfect number" of the tradition — because it equals the sum of its divisors (1+2+3=6). This mathematical perfection reflects its essence: harmony, balance, care. The 6 is the number of home, family, loving responsibility, beauty as service. The 6 is "the vibration that sustains the world while others explore it" — and there is a quiet nobility in that function that the 6 rarely recognizes in itself.'
   },
   motivation: {
     pt: 'Sua alma é movida pelo amor e pela necessidade de cuidar. O que você mais deseja, no fundo, é criar um mundo onde as pessoas ao seu redor se sintam seguras, amadas e inteiras. Há em você uma sensibilidade estética — você sofre com o feio, com o dissonante, com o descuidado — que as pessoas às vezes interpretam erroneamente, mas que na verdade é uma forma de inteligência emocional e sensorial de alto nível.',
@@ -837,8 +1053,8 @@ TEXTS[6] = {
     en: 'People perceive you as warm, responsible, and aesthetically refined. You have a presence that conveys safety — people feel well in your space, in the broadest sense of the word. This impression of reliability draws many to you with their problems, burdens, and responsibilities — which can be beautiful when reciprocal, and exhausting when unilateral.'
   },
   expression: {
-    pt: 'Seu dom é o cuidado transformador. Você tem a capacidade de criar ambientes — físicos, relacionais, emocionais — que nutrem o crescimento alheio. Campbell observa que o 6 expressivo "carrega em seu nome a capacidade de curar pelo simples ato de estar presente." Sua maior realização virá através de alguma forma de serviço que integre sua sensibilidade estética e sua capacidade de nutrir.',
-    en: 'Your gift is transformative care. You have the capacity to create environments — physical, relational, emotional — that nurture the growth of others. Campbell observes that the expressive 6 "carries in their name the capacity to heal through the simple act of being present." Your greatest realization will come through some form of service that integrates your aesthetic sensitivity and your capacity to nurture.'
+    pt: 'Seu dom é o cuidado transformador. Você tem a capacidade de criar ambientes — físicos, relacionais, emocionais — que nutrem o crescimento alheio. O 6 expressivo "carrega em seu nome a capacidade de curar pelo simples ato de estar presente." Sua maior realização virá através de alguma forma de serviço que integre sua sensibilidade estética e sua capacidade de nutrir.',
+    en: 'Your gift is transformative care. You have the capacity to create environments — physical, relational, emotional — that nurture the growth of others. The expressive 6 "carries in their name the capacity to heal through the simple act of being present." Your greatest realization will come through some form of service that integrates your aesthetic sensitivity and your capacity to nurture.'
   },
   lifepath: {
     pt: 'Sua missão é aprender a amar com limites. A vida colocará diante de você situações que exigem que você escolha entre seu próprio bem-estar e o bem-estar alheio — e é exatamente nessa tensão que seu crescimento acontece. O 6 no caminho de vida frequentemente carrega responsabilidades familiares ou comunitárias pesadas, e a lição central é descobrir que cuidar de si é pré-requisito para cuidar do outro.',
@@ -853,8 +1069,8 @@ TEXTS[6] = {
 TEXTS[7] = {
   title: {pt:'O Sábio', en:'The Sage'},
   essence: {
-    pt: 'O 7 é o número mais sagrado de praticamente todas as tradições esotéricas. Sete notas musicais, sete cores do arco-íris, sete dias da semana, sete chakras. Para os pitagóricos, o 7 era "o número que existe além da geração e da dissolução" dentro da Década — uma qualidade de autossuficiência mística. É o número do conhecimento profundo, da análise, do silêncio interior. Kozminsky o descreve como "a vibração que ouve o que ninguém mais ouve e vê o que está além do véu."',
-    en: 'The 7 is the most sacred number in virtually all esoteric traditions. Seven musical notes, seven colors of the rainbow, seven days of the week, seven chakras. For the Pythagoreans, the 7 was "the number that exists beyond generation and dissolution" within the Decade — a quality of mystical self-sufficiency. It is the number of deep knowledge, analysis, inner silence. Kozminsky describes it as "the vibration that hears what no one else hears and sees what lies beyond the veil."'
+    pt: 'O 7 é o número mais sagrado de praticamente todas as tradições esotéricas. Sete notas musicais, sete cores do arco-íris, sete dias da semana, sete chakras. Na tradição, o 7 era "o número que existe além da geração e da dissolução" dentro da Década — uma qualidade de autossuficiência mística. É o número do conhecimento profundo, da análise, do silêncio interior. O 7 é "a vibração que ouve o que ninguém mais ouve e vê o que está além do véu."',
+    en: 'The 7 is the most sacred number in virtually all esoteric traditions. Seven musical notes, seven colors of the rainbow, seven days of the week, seven chakras. In the tradition, the 7 was "the number that exists beyond generation and dissolution" within the Decade — a quality of mystical self-sufficiency. It is the number of deep knowledge, analysis, inner silence. The 7 is "the vibration that hears what no one else hears and sees what lies beyond the veil."'
   },
   motivation: {
     pt: 'Sua alma é movida pela busca do conhecimento verdadeiro — além da informação, além dos dados, em direção à compreensão profunda. O que você mais quer, no fundo, é entender: como as coisas funcionam, por que existem, o que está por baixo da superfície. Há em você uma vida interior extraordinariamente rica que poucas pessoas chegam a conhecer, porque as palavras raramente parecem suficientes para descrevê-la.',
@@ -865,8 +1081,8 @@ TEXTS[7] = {
     en: 'People perceive you as intelligent, reserved, and somehow mysterious. You have a quality of observation that makes people feel they have been seen more deeply than they were prepared for. This contemplative presence can intimidate or fascinate. You rarely seem completely available — there is always a part of you that remains in contemplation, and this creates a magnetism you likely underestimate.'
   },
   expression: {
-    pt: 'Seu dom é a análise e a síntese do conhecimento. Você tem uma capacidade rara de ir ao cerne das questões, de encontrar o padrão subjacente, de nomear o que todos sentiam mas ninguém havia articulado. Sepharial observa que o 7 expressivo "transforma a experiência em sabedoria — pela qualidade da atenção, jamais pela quantidade." Sua maior realização virá quando você aprender a compartilhar o que sabe, mesmo antes de ter certeza de ter compreendido tudo.',
-    en: 'Your gift is the analysis and synthesis of knowledge. You have a rare capacity to get to the core of questions, to find the underlying pattern, to name what everyone felt but no one had articulated. Sepharial observes that the expressive 7 "transforms experience into wisdom — through the quality of attention, never the quantity." Your greatest realization will come when you learn to share what you know, even before being certain you have understood everything.'
+    pt: 'Seu dom é a análise e a síntese do conhecimento. Você tem uma capacidade rara de ir ao cerne das questões, de encontrar o padrão subjacente, de nomear o que todos sentiam mas ninguém havia articulado. O 7 expressivo "transforma a experiência em sabedoria — pela qualidade da atenção, jamais pela quantidade." Sua maior realização virá quando você aprender a compartilhar o que sabe, mesmo antes de ter certeza de ter compreendido tudo.',
+    en: 'Your gift is the analysis and synthesis of knowledge. You have a rare capacity to get to the core of questions, to find the underlying pattern, to name what everyone felt but no one had articulated. The expressive 7 "transforms experience into wisdom — through the quality of attention, never the quantity." Your greatest realization will come when you learn to share what you know, even before being certain you have understood everything.'
   },
   lifepath: {
     pt: 'Sua missão é buscar a verdade e torná-la acessível. A vida pedirá que você aprenda a equilibrar a necessidade de recolhimento com a necessidade de conexão; a análise com a fé; o ceticismo com a abertura. O 7 no caminho de vida frequentemente passa por crises de significado que são, na verdade, convites ao aprofundamento espiritual — e cada uma delas entrega uma camada mais densa de sabedoria.',
@@ -881,8 +1097,8 @@ TEXTS[7] = {
 TEXTS[8] = {
   title: {pt:'O Realizador', en:'The Achiever'},
   essence: {
-    pt: 'O 8 é o único número que, girado 90°, torna-se o infinito (∞). Essa imagem revela sua natureza: é o número do poder que circula, que se regenera, que persiste. Para os pitagóricos, representava a justiça — a lei cósmica do equilíbrio: o que sobe desce, o que se dá retorna. Balliett o chamava de "a vibração da abundância consciente" — a riqueza que vem do domínio de si mesmo, e que por isso dura.',
-    en: 'The 8 is the only number that, rotated 90°, becomes infinity (∞). This image reveals its nature: it is the number of power that circulates, regenerates, persists. For the Pythagoreans, it represented justice — the cosmic law of balance: what rises falls, what is given returns. Balliett called it "the vibration of conscious abundance" — the wealth that comes from self-mastery, and therefore lasts.'
+    pt: 'O 8 é o único número que, girado 90°, torna-se o infinito (∞). Essa imagem revela sua natureza: é o número do poder que circula, que se regenera, que persiste. Na tradição, representava a justiça — a lei cósmica do equilíbrio: o que sobe desce, o que se dá retorna. O 8 é "a vibração da abundância consciente" — a riqueza que vem do domínio de si mesmo, e que por isso dura.',
+    en: 'The 8 is the only number that, rotated 90°, becomes infinity (∞). This image reveals its nature: it is the number of power that circulates, regenerates, persists. In the tradition, it represented justice — the cosmic law of balance: what rises falls, what is given returns. The 8 is "the vibration of conscious abundance" — the wealth that comes from self-mastery, and therefore lasts.'
   },
   motivation: {
     pt: 'Sua alma é movida pelo desejo de poder e realização material consciente. O que você mais quer, no fundo, é impacto — ver que suas ações mudaram algo no mundo tangível, que deixou uma marca real. Há em você uma ambição que transcende a vaidade: é uma compreensão visceral de que recursos e influência são ferramentas de mudança. Quando esse impulso é reprimido por crenças limitantes sobre dinheiro ou poder, cria-se uma tensão que se manifesta em tudo.',
@@ -893,8 +1109,8 @@ TEXTS[8] = {
     en: 'People perceive you as powerful, authoritative, and competent. You enter a room and the dynamic shifts — hierarchies become more conscious. This presence of authority can inspire respect or generate resistance, depending on how it is exercised. You are rarely ignored — and rarely need to ask for attention; it arrives naturally.'
   },
   expression: {
-    pt: 'Seu dom é a liderança executiva e a capacidade de materializar em grande escala. Você tem uma inteligência para sistemas, para poder e para recursos que, quando alinhada com propósito, pode mover montanhas. Campbell observa que o 8 expressivo "carrega em seu nome a capacidade de construir impérios — a questão é sempre: a serviço de quê." Sua maior realização virá quando você integrar poder e propósito de forma indissociável.',
-    en: 'Your gift is executive leadership and the capacity to materialize at scale. You have an intelligence for systems, power, and resources that, when aligned with purpose, can move mountains. Campbell observes that the expressive 8 "carries in their name the capacity to build empires — the question is always: in service of what?" Your greatest realization will come when you integrate power and purpose as one inseparable force.'
+    pt: 'Seu dom é a liderança executiva e a capacidade de materializar em grande escala. Você tem uma inteligência para sistemas, para poder e para recursos que, quando alinhada com propósito, pode mover montanhas. O 8 expressivo "carrega em seu nome a capacidade de construir impérios — a questão é sempre: a serviço de quê." Sua maior realização virá quando você integrar poder e propósito de forma indissociável.',
+    en: 'Your gift is executive leadership and the capacity to materialize at scale. You have an intelligence for systems, power, and resources that, when aligned with purpose, can move mountains. The expressive 8 "carries in their name the capacity to build empires — the question is always: in service of what?" Your greatest realization will come when you integrate power and purpose as one inseparable force.'
   },
   lifepath: {
     pt: 'Sua missão é aprender a trabalhar com as forças materiais do mundo sem ser consumido por elas. A vida pedirá que você enfrente questões de poder, dinheiro e autoridade repetidamente — como escola, jamais como punição. O 8 no caminho de vida frequentemente alterna entre períodos de grande abundância e de perda radical, e a lição é a mesma em ambos: equanimidade como alicerce.',
@@ -909,20 +1125,20 @@ TEXTS[8] = {
 TEXTS[9] = {
   title: {pt:'O Humanitário', en:'The Humanitarian'},
   essence: {
-    pt: 'O 9 é o último dos números simples — e o mais inclusivo de todos, porque contém todos os outros em si. Matematicamente, qualquer número somado ao 9 e reduzido retorna a si mesmo: 9+3=12→3, 9+7=16→7. Essa propriedade única levou os pitagóricos a chamarem o 9 de "o horizonte" — o limite que engloba tudo. É o número da compaixão universal, da conclusão, da sabedoria conquistada pela experiência. Kozminsky o descreve como "a vibração do ser que já percorreu todos os caminhos e por isso compreende cada um."',
-    en: 'The 9 is the last of the simple numbers — and the most inclusive of all, because it contains all the others within itself. Mathematically, any number added to 9 and reduced returns to itself: 9+3=12→3, 9+7=16→7. This unique property led the Pythagoreans to call the 9 "the horizon" — the boundary that encompasses everything. It is the number of universal compassion, completion, wisdom earned through experience. Kozminsky describes it as "the vibration of the being who has traveled all paths and therefore understands each one."'
+    pt: 'O 9 é o último dos números simples — e o mais inclusivo de todos, porque contém todos os outros em si. Matematicamente, qualquer número somado ao 9 e reduzido retorna a si mesmo: 9+3=12→3, 9+7=16→7. Essa propriedade única levou a tradição a chamar o 9 de "o horizonte" — o limite que engloba tudo. É o número da compaixão universal, da conclusão, da sabedoria conquistada pela experiência. O 9 é "a vibração do ser que já percorreu todos os caminhos e por isso compreende cada um."',
+    en: 'The 9 is the last of the simple numbers — and the most inclusive of all, because it contains all the others within itself. Mathematically, any number added to 9 and reduced returns to itself: 9+3=12→3, 9+7=16→7. This unique property led the tradition to call the 9 "the horizon" — the boundary that encompasses everything. It is the number of universal compassion, completion, wisdom earned through experience. The 9 is "the vibration of the being who has traveled all paths and therefore understands each one."'
   },
   motivation: {
     pt: 'Sua alma é movida pela compaixão e pelo desejo de contribuir para algo maior do que si mesmo. O que você mais quer, no fundo, é que o mundo seja melhor pela sua passagem por ele. Há em você uma sensibilidade à dor alheia que pode ser avassaladora — você sente o sofrimento coletivo de uma forma que outros simplesmente ainda estão desenvolvendo. Essa abertura ao mundo é simultaneamente seu dom mais precioso e sua vulnerabilidade mais profunda.',
-    en: "Your soul is driven by compassion and the desire to contribute to something larger than yourself. What you most want, at your core, is for the world to be better for your passage through it. There is in you a sensitivity to others' pain that can be overwhelming — you feel collective suffering in a way that others are still developing. This openness to the world is simultaneously your most precious gift and your deepest vulnerability."
+    en: 'Your soul is driven by compassion and the desire to contribute to something larger than yourself. What you most want, at your core, is for the world to be better for your passage through it. There is in you a sensitivity to others’ pain that can be overwhelming — you feel collective suffering in a way that others are still developing. This openness to the world is simultaneously your most precious gift and your deepest vulnerability.'
   },
   impression: {
     pt: 'As pessoas te percebem como sábio, generoso e de visão ampla. Você tem uma qualidade de presença que faz as pessoas sentirem que foram recebidas sem julgamento — e isso é raro o suficiente para ser extraordinário. Essa impressão de sabedoria e acolhimento atrai pessoas em busca de orientação, o que pode ser belo e pode ser esgotante em igual medida.',
     en: 'People perceive you as wise, generous, and broad in vision. You have a quality of presence that makes people feel they have been received without judgment — and this is rare enough to be extraordinary. This impression of wisdom and welcome attracts people seeking guidance, which can be beautiful and exhausting in equal measure.'
   },
   expression: {
-    pt: 'Seu dom é a visão sistêmica e a capacidade de servir de forma que transcende o pessoal. Você tem a habilidade de enxergar padrões em escala humana — o que conecta, o que divide, o que cura. Balliett observa que o 9 expressivo "carrega em seu nome a capacidade de completar ciclos — pessoais, familiares, coletivos." Sua maior realização virá através de alguma forma de serviço que integre sua visão de mundo com sua compaixão prática.',
-    en: 'Your gift is systemic vision and the capacity to serve in ways that transcend the personal. You have the ability to see patterns at a human scale — what connects, what divides, what heals. Balliett observes that the expressive 9 "carries in their name the capacity to complete cycles — personal, familial, collective." Your greatest realization will come through some form of service that integrates your worldview with your practical compassion.'
+    pt: 'Seu dom é a visão sistêmica e a capacidade de servir de forma que transcende o pessoal. Você tem a habilidade de enxergar padrões em escala humana — o que conecta, o que divide, o que cura. O 9 expressivo "carrega em seu nome a capacidade de completar ciclos — pessoais, familiares, coletivos." Sua maior realização virá através de alguma forma de serviço que integre sua visão de mundo com sua compaixão prática.',
+    en: 'Your gift is systemic vision and the capacity to serve in ways that transcend the personal. You have the ability to see patterns at a human scale — what connects, what divides, what heals. The expressive 9 "carries in their name the capacity to complete cycles — personal, familial, collective." Your greatest realization will come through some form of service that integrates your worldview with your practical compassion.'
   },
   lifepath: {
     pt: 'Sua missão é aprender a amar a humanidade sem se perder nela. A vida pedirá que você pratique o desapego ativo: dar sem esperar retorno, ajudar sem precisar de reconhecimento, concluir sem lamentar o que ficou para trás. O 9 no caminho de vida frequentemente passa por perdas significativas que, paradoxalmente, abrem espaço para algo muito maior do que o que foi deixado.',
@@ -939,8 +1155,8 @@ TEXTS[11] = {
   title: {pt:'O Iluminado', en:'The Illuminated'},
   isMaster: true,
   essence: {
-    pt: 'O 11 é o primeiro dos Números Mestres — e sua vibração opera em uma frequência distinta dos números simples. É a tensão criativa entre dois 1s, dois impulsos de individuação que aprenderam a coexistir a serviço de algo maior. Florence Campbell descreveu o 11 como "a antena humana" — aquele cuja sensibilidade está calibrada para frequências que a maioria das pessoas ainda está desenvolvendo a capacidade de perceber. Essa abertura extraordinária é simultaneamente o maior dom e o maior desafio do 11. Quando ainda em processo de integração, ele opera na vibração base do 2 — sensível e relacional, mas sem acessar sua potência espiritual plena.',
-    en: 'The 11 is the first of the Master Numbers — and its vibration operates at a distinct frequency from simple numbers. It is the creative tension between two 1s, two impulses of individuation that have learned to coexist in service of something greater. Florence Campbell described the 11 as "the human antenna" — the one whose sensitivity is calibrated to frequencies that most people are still developing the capacity to perceive. This extraordinary openness is simultaneously the greatest gift and the greatest challenge of the 11. When still in the process of integration, it operates on the base vibration of 2 — sensitive and relational, but without accessing its full spiritual potency.'
+    pt: 'O 11 é o primeiro dos Números Mestres — e sua vibração opera em uma frequência distinta dos números simples. É a tensão criativa entre dois 1s, dois impulsos de individuação que aprenderam a coexistir a serviço de algo maior. O 11 é "a antena humana" — aquele cuja sensibilidade está calibrada para frequências que a maioria das pessoas ainda está desenvolvendo a capacidade de perceber. Essa abertura extraordinária é simultaneamente o maior dom e o maior desafio do 11. Quando ainda em processo de integração, ele opera na vibração base do 2 — sensível e relacional, mas sem acessar sua potência espiritual plena.',
+    en: 'The 11 is the first of the Master Numbers — and its vibration operates at a distinct frequency from simple numbers. It is the creative tension between two 1s, two impulses of individuation that have learned to coexist in service of something greater. The 11 is "the human antenna" — the one whose sensitivity is calibrated to frequencies that most people are still developing the capacity to perceive. This extraordinary openness is simultaneously the greatest gift and the greatest challenge of the 11. When still in the process of integration, it operates on the base vibration of 2 — sensitive and relational, but without accessing its full spiritual potency.'
   },
   motivation: {
     pt: 'Sua alma foi construída para a iluminação — trazer luz onde havia obscuridade, clareza onde havia confusão. Há em você uma chamada que você sente antes de poder nomeá-la. O que te move no mais profundo é a intuição de que sua vida tem um propósito que vai além do pessoal — e a tensão entre essa chamada e as demandas cotidianas pode ser fonte de angústia constante até que você aprenda a honrá-la com ações concretas.',
@@ -956,7 +1172,7 @@ TEXTS[11] = {
   },
   shadow: {
     pt: 'O 11 em desequilíbrio oscila entre grandiosidade e colapso. A hipersensibilidade pode virar ansiedade crônica; a missão pode virar fardo messiânico; a intuição pode virar confusão com os próprios medos. O desafio fundamental é aprender a ancorar: ter o pé no chão com firmeza suficiente para que a antena possa operar sem destruir o rádio.',
-    en: "The 11 in imbalance oscillates between grandiosity and collapse. Hypersensitivity can become chronic anxiety; the mission can become a messianic burden; intuition can become confused with one's own fears. The fundamental challenge is learning to ground: to have both feet firmly enough on the ground that the antenna can operate without destroying the radio."
+    en: 'The 11 in imbalance oscillates between grandiosity and collapse. Hypersensitivity can become chronic anxiety; the mission can become a messianic burden; intuition can become confused with one’s own fears. The fundamental challenge is learning to ground: to have both feet firmly enough on the ground that the antenna can operate without destroying the radio.'
   }
 };
 
@@ -964,8 +1180,8 @@ TEXTS[22] = {
   title: {pt:'O Construtor Mestre', en:'The Master Builder'},
   isMaster: true,
   essence: {
-    pt: 'O 22 é o mais poderoso dos Números Mestres no campo da manifestação. Onde o 11 inspira, o 22 constrói — em escala que transcende o indivíduo. Florence Campbell o descreveu como "o arquiteto do destino coletivo" — aquele que tem a visão do 11 e a capacidade executiva do 4, e que usa essa combinação para criar estruturas que servem à humanidade por gerações. O 22 dispensa o sonho pequeno — e quando se contenta com ele, alguma parte profunda sabe que está aquém de sua natureza. Quando ainda em processo de integração, opera na vibração base do 4: trabalhador e confiável, mas sem acessar a escala transformadora que é sua potência real.',
-    en: 'The 22 is the most powerful of the Master Numbers in the field of manifestation. Where the 11 inspires, the 22 builds — at a scale that transcends the individual. Florence Campbell described it as "the architect of collective destiny" — the one who has the vision of the 11 and the executive capacity of the 4, using that combination to create structures that serve humanity for generations. The 22 has no use for small dreams — and when it settles for them, something deep knows it is falling short of its own nature. When still in the process of integration, it operates on the base vibration of 4: hardworking and reliable, but without accessing the transformative scale that is its true potency.'
+    pt: 'O 22 é o mais poderoso dos Números Mestres no campo da manifestação. Onde o 11 inspira, o 22 constrói — em escala que transcende o indivíduo. O 22 é "o arquiteto do destino coletivo" — aquele que tem a visão do 11 e a capacidade executiva do 4, e que usa essa combinação para criar estruturas que servem à humanidade por gerações. O 22 dispensa o sonho pequeno — e quando se contenta com ele, alguma parte profunda sabe que está aquém de sua natureza. Quando ainda em processo de integração, opera na vibração base do 4: trabalhador e confiável, mas sem acessar a escala transformadora que é sua potência real.',
+    en: 'The 22 is the most powerful of the Master Numbers in the field of manifestation. Where the 11 inspires, the 22 builds — at a scale that transcends the individual. The 22 is "the architect of collective destiny" — the one who has the vision of the 11 and the executive capacity of the 4, using that combination to create structures that serve humanity for generations. The 22 has no use for small dreams — and when it settles for them, something deep knows it is falling short of its own nature. When still in the process of integration, it operates on the base vibration of 4: hardworking and reliable, but without accessing the transformative scale that is its true potency.'
   },
   motivation: {
     pt: 'O 22 em qualquer posição traz a mesma mensagem central: você tem a capacidade de construir algo que dure além de você. Algo que sirva, que perdure, que transforme. No plano da motivação, isso se manifesta como uma ambição que surpreende você mesmo — um impulso que vai além do que seria necessário para uma vida "normal" e que insiste em apontar para algo maior.',
@@ -1035,7 +1251,7 @@ TEXTS['k14'] = {
   reducesTo: 5,
   pattern: {
     pt: 'O 14 kármico indica que, em ciclos anteriores, houve um abuso da liberdade — a própria ou a alheia. O livre-arbítrio foi exercido de formas que desconsideraram as consequências para os outros: indulgência excessiva, manipulação, irresponsabilidade sistemática. A alma chegou desta vez com um convite à maestria da liberdade consciente.',
-    en: "The karmic 14 indicates that in previous cycles, there was an abuse of freedom — one's own or others'. Free will was exercised in ways that disregarded consequences for others: excessive indulgence, manipulation, systematic irresponsibility. The soul has arrived this time with an invitation to the mastery of conscious freedom."
+    en: 'The karmic 14 indicates that in previous cycles, there was an abuse of freedom — one’s own or others’. Free will was exercised in ways that disregarded consequences for others: excessive indulgence, manipulation, systematic irresponsibility. The soul has arrived this time with an invitation to the mastery of conscious freedom.'
   },
   manifestation: {
     pt: 'Quem carrega o 14 kármico frequentemente experimenta extremos com liberdade e restrição. Tendência às adições — substâncias, comportamentos, experiências que prometem liberdade e entregam aprisionamento. Ciclos de excesso seguidos por consequências que impõem limites. Relacionamentos onde a questão da independência aparece repetidamente como ponto de tensão central.',
@@ -1118,18 +1334,18 @@ function getKarmicKey(pre){
 function renderResults(data){
   var emptyState = document.getElementById('emptyState');
   if(emptyState) emptyState.style.display='none';
+  _cardCounter = 0;
 
   var html = '';
 
-  // Profile header
-  var tags = '';
-  // Detect any masters or karmics for tags
+  // ── Profile header ──────────────────────────────────────────
   var allNums = [
     data.nameCalc.motivation, data.nameCalc.impression, data.nameCalc.expression,
     data.dateCalc.lifepath, data.dateCalc.day, data.dateCalc.attitude, data.powerR
   ];
   var hasMaster = allNums.some(function(n){ return MASTERS[n.final]; });
   var hasKarmic = allNums.some(function(n){ return KARMIC[n.pre]; });
+  var tags = '';
   if(hasMaster) tags += '<span class="name-tag tag-master">'+t('masterBadge')+'</span>';
   if(hasKarmic) tags += '<span class="name-tag tag-karmic">'+t('karmicBadge')+'</span>';
 
@@ -1141,78 +1357,96 @@ function renderResults(data){
   if(tags) html += '<div class="name-tags">'+tags+'</div>';
   html += '</div></div>';
 
-  // Block: NAME
-  html += buildBlock(t('blockName'), 'dot-name', [
-    buildCard(data.nameCalc.motivation, t('roleMotivation'), 'badge-name', 'motivation'),
-    buildCard(data.nameCalc.impression, t('roleImpression'), 'badge-name', 'impression'),
-    buildCard(data.nameCalc.expression, t('roleExpression'), 'badge-name', 'expression')
-  ], 'triple');
+  // ── Summary strip — todos os números em uma linha ────────────
+  function pillClass(nr, base){
+    if(MASTERS[nr.final]) return 'sp-master';
+    if(KARMIC[nr.pre])    return 'sp-karmic';
+    return base;
+  }
+  function makePill(nr, shortLabel, base){
+    var sp  = pillClass(nr, base);
+    var txt = TEXTS[nr.final];
+    var tit = txt ? txt.title[LANG].replace(/^O |^A |^The /, '') : String(nr.final);
+    return '<div class="summary-pill '+sp+'"><div class="summary-pill-num">'+nr.final+'</div>'
+         + '<div class="summary-pill-label"><strong>'+escH(tit)+'</strong>'+escH(shortLabel)+'</div></div>';
+  }
 
-  // Block: DATE
-  html += buildBlock(t('blockDate'), 'dot-date', [
-    buildCard(data.dateCalc.lifepath, t('roleLifepath'), 'badge-date', 'lifepath'),
-    buildCard(data.dateCalc.day, t('roleDay'), 'badge-date', 'day'),
-    buildCard(data.dateCalc.attitude, t('roleAttitude'), 'badge-date', 'attitude')
-  ], 'triple');
+  html += '<div class="map-summary">';
+  html += makePill(data.nameCalc.motivation,  t('shortMotivation'),  'sp-name');
+  html += makePill(data.nameCalc.impression,  t('shortImpression'),  'sp-name');
+  html += makePill(data.nameCalc.expression,  t('shortExpression'),  'sp-name');
+  html += makePill(data.dateCalc.lifepath,    t('shortLifepath'),    'sp-date');
+  html += makePill(data.dateCalc.day,         t('shortDay'),         'sp-date');
+  html += makePill(data.dateCalc.attitude,    t('shortAttitude'),    'sp-date');
+  html += makePill(data.powerR,               t('shortPower'),       'sp-synth');
+  html += '</div>';
 
-  // Block: SYNTH
-  html += buildBlock(t('blockSynth'), 'dot-master', [
-    buildCard(data.powerR, t('rolePower'), 'badge-synth', 'power')
-  ], 'single');
+  // ── Seções ──────────────────────────────────────────────────
+  html += buildSection(t('blockName'), 'dot-name', [
+    buildRow(data.nameCalc.motivation, t('roleMotivation'), 'badge-name', 'motivation'),
+    buildRow(data.nameCalc.impression, t('roleImpression'), 'badge-name', 'impression'),
+    buildRow(data.nameCalc.expression, t('roleExpression'), 'badge-name', 'expression')
+  ]);
+
+  html += buildSection(t('blockDate'), 'dot-date', [
+    buildRow(data.dateCalc.lifepath, t('roleLifepath'), 'badge-date', 'lifepath'),
+    buildRow(data.dateCalc.day,      t('roleDay'),      'badge-date', 'day'),
+    buildRow(data.dateCalc.attitude, t('roleAttitude'), 'badge-date', 'attitude')
+  ]);
+
+  html += buildSection(t('blockSynth'), 'dot-master', [
+    buildRow(data.powerR, t('rolePower'), 'badge-synth', 'power')
+  ]);
 
   document.getElementById('results').innerHTML = html;
-  // re-attach events
   attachCardEvents();
 }
 
 var _cardCounter = 0;
 
-function buildBlock(label, dotClass, cards, layoutClass){
-  var html = '<div class="block-header"><div class="block-dot '+dotClass+'"></div>';
-  html += '<div class="block-label">'+escH(label)+'</div><div class="block-line"></div></div>';
-  var cols = layoutClass==='single' ? 'cards-grid single' : layoutClass==='triple' ? 'cards-grid triple' : 'cards-grid';
-  html += '<div class="'+cols+' mb20">'+cards.join('')+'</div>';
+/* ── buildSection: seção-painel com linhas verticais ── */
+function buildSection(label, dotClass, rows){
+  var html = '<div class="section-panel">';
+  html += '<div class="section-panel-header">';
+  html += '<div class="block-dot '+dotClass+'"></div>';
+  html += '<div class="section-panel-label">'+escH(label)+'</div>';
+  html += '</div>';
+  html += rows.join('');
+  html += '</div>';
   return html;
 }
 
-function buildCard(numResult, role, badgeClass, calType){
-  var n = numResult.final;
+/* ── buildRow: linha de número única, número aparece UMA VEZ ── */
+function buildRow(numResult, role, badgeClass, calType){
+  var n   = numResult.final;
   var pre = numResult.pre;
   var isMaster = !!MASTERS[n];
   var karmicKey = KARMIC[pre] ? getKarmicKey(pre) : null;
-  var isKarmic = !!karmicKey;
+  var isKarmic  = !!karmicKey;
 
-  var cardClass = 'num-card';
-  if(isMaster) cardClass += ' master-card';
-  if(isKarmic) cardClass += ' karmic-card';
   if(isMaster) badgeClass = 'badge-master';
   if(isKarmic) badgeClass = 'badge-karmic';
 
-  var id = 'card-' + (++_cardCounter);
-  var numDisplay = n;
-  if(isMaster && pre !== n) numDisplay = n; // show master as-is
+  var rowClass = 'num-row';
+  if(isMaster) rowClass += ' master-row';
+  if(isKarmic) rowClass += ' karmic-row';
 
-  // get title
-  var textKey = isMaster ? n : n;
-  var texts = TEXTS[textKey];
-  var title2 = texts ? texts.title[LANG] : String(n);
-
+  var id    = 'row-' + (++_cardCounter);
+  var texts = TEXTS[n];
+  var title = texts ? texts.title[LANG] : String(n);
   var masterStar = isMaster ? '<span class="master-star">✦</span>' : '';
-  var karmicBadgeHtml = isKarmic ? '<span class="name-tag tag-karmic" style="font-size:.6rem;padding:1px 6px;">'+t('karmicBadge')+'</span> ' : '';
+  var karmicTag  = isKarmic  ? ' <span class="name-tag tag-karmic">'+t('karmicBadge')+'</span>' : '';
 
-  var html = '<div class="'+cardClass+'" id="'+id+'">';
-  html += '<div class="card-header" data-card="'+id+'">';
-  html += '<div class="num-badge '+badgeClass+'">'+numDisplay+'</div>';
-  html += '<div class="card-meta">';
-  html += '<div class="card-title">'+escH(title2)+masterStar+'</div>';
-  html += '<div class="card-role">'+karmicBadgeHtml+escH(role)+'</div>';
+  var html  = '<div class="'+rowClass+'" id="'+id+'">';
+  html += '<div class="row-header" data-row="'+id+'">';
+  html += '<div class="row-badge '+badgeClass+'">'+n+'</div>';
+  html += '<div class="row-meta">';
+  html += '<div class="row-title">'+escH(title)+masterStar+karmicTag+'</div>';
+  html += '<div class="row-role">'+escH(role)+'</div>';
   html += '</div>';
-  html += '<div class="card-number-val">'+numDisplay+'</div>';
-  html += '<div class="card-chevron">▼</div>';
-  html += '</div>'; // end header
-
-  // card body
-  html += '<div class="card-body">';
+  html += '<div class="row-chevron">▼</div>';
+  html += '</div>';
+  html += '<div class="row-body">';
   html += buildCardBody(n, pre, isMaster, isKarmic, karmicKey, calType);
   html += '</div></div>';
   return html;
@@ -1232,17 +1466,24 @@ function buildNormalBody(n, calType){
   var texts = TEXTS[n];
   if(!texts) return '<div class="section-content"><p>—</p></div>';
 
-  // Determine which section to show by default based on calType
   var sections = [];
-  sections.push({key:'essence', label:t('tabEssence'), content:texts.essence[LANG]});
-  if(calType==='motivation') sections.push({key:'motivation', label:t('tabMotivation'), content:texts.motivation[LANG]});
-  if(calType==='impression') sections.push({key:'impression', label:t('tabImpression'), content:texts.impression[LANG]});
-  if(calType==='expression') sections.push({key:'expression', label:t('tabExpression'), content:texts.expression[LANG]});
-  if(calType==='lifepath') sections.push({key:'lifepath', label:t('tabLifepath'), content:texts.lifepath[LANG]});
-  if(calType==='day') sections.push({key:'day', label:t('tabDay'), content:texts.lifepath[LANG]});
-  if(calType==='attitude') sections.push({key:'attitude', label:t('tabAttitude'), content:texts.motivation[LANG]});
-  if(calType==='power') sections.push({key:'power', label:t('tabPower'), content:texts.expression[LANG]});
+
+  // 1. Leitura específica — "Para você" (sem repetir o rótulo do header)
+  var spec = null;
+  if(calType==='motivation')  spec = texts.motivation[LANG];
+  if(calType==='impression')  spec = texts.impression[LANG];
+  if(calType==='expression')  spec = texts.expression[LANG];
+  if(calType==='lifepath')    spec = texts.lifepath[LANG];
+  if(calType==='day')         spec = texts.lifepath[LANG];
+  if(calType==='attitude')    spec = texts.motivation[LANG];
+  if(calType==='power')       spec = texts.expression[LANG];
+  if(spec) sections.push({key:'foryou', label:t('tabForYou'), content:spec});
+
+  // 2. Sombra
   sections.push({key:'shadow', label:t('tabShadow'), content:texts.shadow[LANG], isShadow:true});
+
+  // 3. Saiba + (Essência — contexto geral, por último)
+  sections.push({key:'essence', label:t('tabLearnMore'), content:texts.essence[LANG], isLearnMore:true});
 
   return buildTabsHtml(sections);
 }
@@ -1251,12 +1492,11 @@ function buildMasterBody(n, calType){
   var texts = TEXTS[n];
   if(!texts) return '';
   var sections = [];
-  sections.push({key:'essence', label:t('tabEssence'), content:texts.essence[LANG]});
-  sections.push({key:'motivation', label:t('tabMotivation'), content:texts.motivation[LANG]});
-  sections.push({key:'expression', label:t('tabExpression'), content:texts.expression[LANG]});
-  sections.push({key:'shadow', label:t('tabShadow'), content:texts.shadow[LANG], isShadow:true});
-  var noteHtml = '<div class="section-content"><p style="color:var(--gold);font-style:italic;font-size:.82rem;">'+t('masterNote')+'</p></div>';
-  return noteHtml + buildTabsHtml(sections);
+  if(texts.motivation) sections.push({key:'foryou',     label:t('tabForYou'),    content:texts.motivation[LANG]});
+  if(texts.expression) sections.push({key:'expression', label:t('tabExpression'), content:texts.expression[LANG]});
+  sections.push({key:'shadow',  label:t('tabShadow'),    content:texts.shadow[LANG],  isShadow:true});
+  sections.push({key:'essence', label:t('tabLearnMore'), content:texts.essence[LANG], isLearnMore:true});
+  return buildTabsHtml(sections);
 }
 
 function buildKarmicBody(karmicKey){
@@ -1273,10 +1513,13 @@ function buildKarmicBody(karmicKey){
 function buildTabsHtml(sections){
   var tabId = 'tabs-' + (++_cardCounter);
   var tabs = sections.map(function(s,i){
-    return '<button class="section-tab'+(i===0?' active':'')+'" data-tab="'+tabId+'-'+i+'" data-tabgroup="'+tabId+'">'+escH(s.label)+'</button>';
+    var extra = s.isLearnMore ? ' tab-learn-more' : '';
+    return '<button class="section-tab'+extra+(i===0?' active':'')+'" data-tab="'+tabId+'-'+i+'" data-tabgroup="'+tabId+'">'+escH(s.label)+'</button>';
   }).join('');
   var panes = sections.map(function(s,i){
-    var cls = 'section-content'+(s.isShadow?' shadow-section':'');
+    var cls = 'section-content';
+    if(s.isShadow)    cls += ' shadow-section';
+    if(s.isLearnMore) cls += ' learn-more-section';
     var display = i===0 ? 'block' : 'none';
     return '<div class="'+cls+'" id="'+tabId+'-'+i+'" style="display:'+display+'"><p>'+escH(s.content)+'</p></div>';
   }).join('');
@@ -1284,25 +1527,24 @@ function buildTabsHtml(sections){
 }
 
 function attachCardEvents(){
-  // accordion
-  document.querySelectorAll('.card-header').forEach(function(hd){
+  // accordion rows
+  document.querySelectorAll('.row-header').forEach(function(hd){
     hd.addEventListener('click', function(){
-      var cardId = this.getAttribute('data-card');
-      var card = document.getElementById(cardId);
-      if(card) card.classList.toggle('open');
+      var rowId = this.getAttribute('data-row');
+      var row = document.getElementById(rowId);
+      if(row) row.classList.toggle('open');
     });
   });
   // tabs
   document.querySelectorAll('.section-tab').forEach(function(tab){
-    tab.addEventListener('click', function(){
+    tab.addEventListener('click', function(e){
+      e.stopPropagation();
       var tabId = this.getAttribute('data-tab');
       var group = this.getAttribute('data-tabgroup');
-      // deactivate all in group
       document.querySelectorAll('[data-tabgroup="'+group+'"].section-tab').forEach(function(t2){
         t2.classList.remove('active');
       });
       this.classList.add('active');
-      // hide all panes, show selected
       document.querySelectorAll('[id^="'+group+'-"]').forEach(function(pane){
         pane.style.display = 'none';
       });
@@ -1340,6 +1582,18 @@ function escH(s){
   applyI18n();
 })();
 </script>
+
+
+<!-- ABOUT MODAL -->
+<div class="modal-backdrop" id="aboutModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-sheet">
+    <div class="modal-head">
+      <div class="modal-title" id="modalTitle">Sobre o Pythagora</div>
+      <button class="modal-close" onclick="closeAbout()" aria-label="Fechar">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
 
 <!-- FOOTER -->
 <footer class="app-footer">
@@ -1428,6 +1682,125 @@ function updateInstallBanner(){
 }
 var _origSetLang2 = setLang;
 setLang = function(l){ _origSetLang2(l); updateInstallBanner(); };
+
+/* ════════════════════════════════════════════════
+   ABOUT MODAL
+════════════════════════════════════════════════ */
+var ABOUT = {
+  pt: {
+    title: 'Sobre o Pythagora',
+    method: 'O Pythagora é uma ferramenta de mapeamento numerológico construída sobre a tradição ocidental dos números — um sistema que estuda o caráter vibracional das letras e dos ciclos temporais. O mapa gerado a partir do seu nome e data de nascimento não é previsão: é linguagem. Uma forma de nomear padrões que você provavelmente já sente, mas que ainda não tinha palavras para descrever. Os textos que acompanham cada número são de nossa autoria, elaborados a partir das fontes clássicas desta tradição e de anos de estudo e prática.',
+    foundersLabel: 'A TRADIÇÃO',
+    sourcesLabel: 'FONTES CLÁSSICAS',
+    pythagoras: {
+      dates: 'c. 570–495 a.C.',
+      bio: 'Filósofo, matemático e místico grego, Pitágoras fundou em Crotona uma escola onde matemática, música e ética eram inseparáveis. Para ele, o número não era apenas ferramenta de cálculo — era a substância da realidade. "Tudo é número" é o princípio que inaugura a numerologia como disciplina. Seu sistema atribuía a cada número uma qualidade vibracional própria, e essa estrutura — os números de 1 a 9, os mestres e os kármicos — é o alicerce sobre o qual este mapa é construído.'
+    },
+    authors: [
+      {
+        name: 'L. Dow Balliett',
+        dates: '1847–1929',
+        bio: 'Musicista e pesquisadora americana, Balliett foi a primeira a sistematizar a correspondência entre letras, números e notas musicais em um método coerente. Seu trabalho, publicado no início do século XX, estabeleceu as bases da numerologia moderna ocidental.'
+      },
+      {
+        name: 'Florence Campbell',
+        dates: '1883–1951',
+        bio: 'Discípula de Balliett e autora de "Your Days Are Numbered" (1931), Campbell expandiu o sistema para incluir o Caminho de Vida e a leitura do nome completo de nascimento. Sua obra permanece referência fundamental para qualquer estudo sério da disciplina.'
+      },
+      {
+        name: 'Sepharial',
+        dates: '1864–1929',
+        bio: 'Pseudônimo de Walter Gorn Old, astrólogo e numerólogo inglês de formação teosófica. Sepharial desenvolveu extensas correspondências entre números, planetas e arquétipos, integrando a numerologia ao pensamento esotérico ocidental do final do século XIX.'
+      },
+      {
+        name: 'Cheiro (Kozminsky)',
+        dates: '1866–1936',
+        bio: 'William John Warner, conhecido como Cheiro, foi um dos mais influentes quiromantes e numerólogos de sua época — chegou a atender figuras como Oscar Wilde e Mark Twain. Sua abordagem era menos sistemática que a de Campbell, mas extraordinariamente evocativa; suas definições numéricas têm uma força imagética rara.'
+      }
+    ]
+  },
+  en: {
+    title: 'About Pythagora',
+    method: 'Pythagora is a numerological mapping tool built on the Western tradition of numbers — a system that studies the vibrational character of letters and temporal cycles. The map generated from your name and date of birth is not a prediction: it is a language. A way of naming patterns you have likely already felt, but did not yet have words to describe. The texts accompanying each number are authored by us, developed from the classical sources of this tradition and years of study and practice.',
+    foundersLabel: 'THE TRADITION',
+    sourcesLabel: 'CLASSICAL SOURCES',
+    pythagoras: {
+      dates: 'c. 570–495 BC',
+      bio: 'Greek philosopher, mathematician, and mystic, Pythagoras founded a school in Croton where mathematics, music, and ethics were inseparable. For him, number was not merely a tool of calculation — it was the substance of reality. "All is number" is the principle that inaugurates numerology as a discipline. His system assigned each number its own vibrational quality, and that structure — the numbers 1 through 9, the masters and karmics — is the foundation upon which this map is built.'
+    },
+    authors: [
+      {
+        name: 'L. Dow Balliett',
+        dates: '1847–1929',
+        bio: 'American musician and researcher, Balliett was the first to systematize the correspondence between letters, numbers, and musical tones into a coherent method. Her work, published in the early twentieth century, established the foundations of modern Western numerology.'
+      },
+      {
+        name: 'Florence Campbell',
+        dates: '1883–1951',
+        bio: 'A student of Balliett and author of "Your Days Are Numbered" (1931), Campbell expanded the system to include the Life Path and the reading of the full birth name. Her work remains a fundamental reference for any serious study of the discipline.'
+      },
+      {
+        name: 'Sepharial',
+        dates: '1864–1929',
+        bio: 'Pen name of Walter Gorn Old, an English astrologer and numerologist with a theosophical background. Sepharial developed extensive correspondences between numbers, planets, and archetypes, integrating numerology into the Western esoteric thought of the late nineteenth century.'
+      },
+      {
+        name: 'Cheiro (Kozminsky)',
+        dates: '1866–1936',
+        bio: 'William John Warner, known as Cheiro, was one of the most influential palmists and numerologists of his era — he read for figures such as Oscar Wilde and Mark Twain. His approach was less systematic than Campbell’s, but extraordinarily evocative; his numerical definitions carry a rare imagistic power.'
+      }
+    ]
+  }
+};
+
+function openAbout(){
+  renderAbout();
+  var m = document.getElementById('aboutModal');
+  if(m){ m.classList.add('open'); document.body.style.overflow='hidden'; }
+}
+function closeAbout(){
+  var m = document.getElementById('aboutModal');
+  if(m){ m.classList.remove('open'); document.body.style.overflow=''; }
+}
+document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeAbout(); });
+document.getElementById('aboutModal').addEventListener('click', function(e){
+  if(e.target === this) closeAbout();
+});
+
+function renderAbout(){
+  var d = ABOUT[LANG] || ABOUT.pt;
+  var py = d.pythagoras;
+  var title = document.getElementById('modalTitle');
+  if(title) title.textContent = d.title;
+
+  var authorsHtml = d.authors.map(function(a){
+    return '<div class="author-card">'
+      + '<div class="author-name">'+escH(a.name)+'</div>'
+      + '<div class="author-dates">'+escH(a.dates)+'</div>'
+      + '<div class="author-bio">'+escH(a.bio)+'</div>'
+      + '</div>';
+  }).join('');
+
+  var html = '<p class="about-method">'+escH(d.method)+'</p>'
+    + '<div class="about-sources-label">'+escH(d.foundersLabel)+'</div>'
+    + '<div class="pythagorean-hero">'
+    +   '<div class="hero-glyph">Ψ</div>'
+    +   '<div class="hero-text">'
+    +     '<div class="hero-name">Pitágoras de Samos</div>'
+    +     '<div class="hero-dates">'+escH(py.dates)+'</div>'
+    +     '<div class="hero-bio">'+escH(py.bio)+'</div>'
+    +   '</div>'
+    + '</div>'
+    + '<div class="about-sources-label">'+escH(d.sourcesLabel)+'</div>'
+    + '<div class="authors-grid">'+authorsHtml+'</div>';
+
+  document.getElementById('modalBody').innerHTML = html;
+}
+
+/* re-render about if open when language changes */
+var _origSetLangAbout = setLang;
+setLang = function(l){ _origSetLangAbout(l); if(document.getElementById('aboutModal').classList.contains('open')) renderAbout(); };
+
 </script>
 
 </body>
